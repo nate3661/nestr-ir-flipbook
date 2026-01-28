@@ -1,0 +1,46 @@
+{
+  "title": "NESTR Invest Deck",
+  "subtitle": "Global Settlement OS - Seed to Series A Round",
+  "version": "1.0.0",
+  "date": "2026-01-24",
+  "totalPages": 12,
+  "pageFormat": {
+    "width": 1920,
+    "height": 1080,
+    "aspectRatio": "16:9"
+  },
+  "settings": {
+    "autoPlay": false,
+    "autoPlayInterval": 5000,
+    "displayMode": "double",
+    "mobileDisplayMode": "single",
+    "enableKeyboardNav": true,
+    "enableSwipe": true,
+    "preloadPages": 3,
+    "lazyLoad": true
+  },
+  "security": {
+    "downloadEnabled": false,
+    "rightClickDisabled": true,
+    "printDisabled": false,
+    "confidential": true
+  },
+  "pages": [
+    {"page": 1, "title": "Cover", "thumbnail": "pages/thumbs/thumb_1.jpg"},
+    {"page": 2, "title": "The Problem", "thumbnail": "pages/thumbs/thumb_2.jpg"},
+    {"page": 3, "title": "The Solution", "thumbnail": "pages/thumbs/thumb_3.jpg"},
+    {"page": 4, "title": "Technology", "thumbnail": "pages/thumbs/thumb_4.jpg"},
+    {"page": 5, "title": "Market Opportunity", "thumbnail": "pages/thumbs/thumb_5.jpg"},
+    {"page": 6, "title": "Traction", "thumbnail": "pages/thumbs/thumb_6.jpg"},
+    {"page": 7, "title": "Business Model", "thumbnail": "pages/thumbs/thumb_7.jpg"},
+    {"page": 8, "title": "Competition", "thumbnail": "pages/thumbs/thumb_8.jpg"},
+    {"page": 9, "title": "Go-to-Market Strategy", "thumbnail": "pages/thumbs/thumb_9.jpg"},
+    {"page": 10, "title": "Team", "thumbnail": "pages/thumbs/thumb_10.jpg"},
+    {"page": 11, "title": "Ask & Roadmap", "thumbnail": "pages/thumbs/thumb_11.jpg"},
+    {"page": 12, "title": "Closing", "thumbnail": "pages/thumbs/thumb_12.jpg"}
+  ],
+  "contact": {
+    "email": "contact@nestr.io",
+    "website": "www.nestr.io"
+  }
+}

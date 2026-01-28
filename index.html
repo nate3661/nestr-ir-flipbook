@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=3.0, user-scalable=yes">
+    <title>NESTR - Invest Deck | Settle Anywhere. Live Confidently.</title>
+    <meta name="description" content="NESTR Global Settlement OS - Seed to Series A Round Investment Deck">
+    
+    <!-- Open Graph for sharing -->
+    <meta property="og:title" content="NESTR Invest Deck">
+    <meta property="og:description" content="Global Settlement OS - Seed to Series A Round">
+    <meta property="og:image" content="pages/page_1.jpg">
+    <meta property="og:type" content="website">
+    
+    <!-- jQuery & Turn.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/turn.js/3/turn.min.js"></script>
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Noto Sans KR', sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            -webkit-user-select: none;
+            user-select: none;
+        }
+        
+        /* Header */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 60px;
+            background: rgba(20, 20, 40, 0.95);
+            backdrop-filter: blur(10px);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 24px;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .logo-icon {
+            width: 32px;
+            height: 32px;
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .logo-icon svg {
+            width: 20px;
+            height: 20px;
+            fill: white;
+        }
+        
+        .logo-text {
+            color: white;
+            font-size: 18px;
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+        
+        .confidential-badge {
+            background: rgba(255, 107, 107, 0.2);
+            border: 1px solid rgba(255, 107, 107, 0.5);
+            color: #ff6b6b;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+        
+        /* Main Container */
+        .main-container {
+            padding-top: 60px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        /* Flipbook Container */
+        .flipbook-wrapper {
+            position: relative;
+            margin: 20px auto;
+            perspective: 2000px;
+        }
+        
+        #flipbook {
+            width: 1200px;
+            height: 675px;
+        }
+        
+        #flipbook .page {
+            background: #1a1a2e;
+            overflow: hidden;
+        }
+        
+        #flipbook .page img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            background: #1a1a2e;
+        }
+        
+        /* Navigation Controls */
+        .controls {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 70px;
+            background: rgba(20, 20, 40, 0.95);
+            backdrop-filter: blur(10px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            z-index: 1000;
+        }
+        
+        .nav-btn {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: white;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-btn:hover {
+            background: rgba(79, 172, 254, 0.3);
+            border-color: #4facfe;
+            transform: scale(1.1);
+        }
+        
+        .nav-btn:disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+        }
+        
+        .nav-btn svg {
+            width: 24px;
+            height: 24px;
+        }
+        
+        .page-indicator {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: white;
+        }
+        
+        .page-input {
+            width: 50px;
+            padding: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 8px;
+            color: white;
+            text-align: center;
+            font-size: 16px;
+        }
+        
+        .page-input:focus {
+            outline: none;
+            border-color: #4facfe;
+        }
+        
+        .total-pages {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 16px;
+        }
+        
+        .zoom-controls {
+            display: flex;
+            gap: 8px;
+            margin-left: 20px;
+            padding-left: 20px;
+            border-left: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .zoom-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: white;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            font-size: 20px;
+        }
+        
+        .zoom-btn:hover {
+            background: rgba(79, 172, 254, 0.3);
+            border-color: #4facfe;
+        }
+        
+        .zoom-level {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 14px;
+            min-width: 50px;
+            text-align: center;
+            line-height: 40px;
+        }
+        
+        /* Thumbnail Panel */
+        .thumbnail-toggle {
+            position: fixed;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 999;
+        }
+        
+        .thumb-btn {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            background: rgba(20, 20, 40, 0.9);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: white;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+        
+        .thumb-btn:hover {
+            background: rgba(79, 172, 254, 0.3);
+            border-color: #4facfe;
+        }
+        
+        .thumbnail-panel {
+            position: fixed;
+            left: -260px;
+            top: 60px;
+            bottom: 70px;
+            width: 250px;
+            background: rgba(20, 20, 40, 0.98);
+            backdrop-filter: blur(10px);
+            border-right: 1px solid rgba(255, 255, 255, 0.1);
+            overflow-y: auto;
+            transition: left 0.3s ease;
+            z-index: 998;
+            padding: 20px;
+        }
+        
+        .thumbnail-panel.open {
+            left: 0;
+        }
+        
+        .thumbnail-panel h3 {
+            color: white;
+            font-size: 14px;
+            margin-bottom: 16px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .thumbnail-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        
+        .thumbnail-item {
+            cursor: pointer;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .thumbnail-item:hover,
+        .thumbnail-item.active {
+            border-color: #4facfe;
+            transform: scale(1.02);
+        }
+        
+        .thumbnail-item img {
+            width: 100%;
+            display: block;
+        }
+        
+        .thumbnail-item .page-num {
+            position: absolute;
+            bottom: 4px;
+            right: 4px;
+            background: rgba(0, 0, 0, 0.7);
+            color: white;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 11px;
+        }
+        
+        /* Fullscreen Button */
+        .fullscreen-btn {
+            position: fixed;
+            right: 20px;
+            top: 80px;
+            z-index: 999;
+        }
+        
+        /* Loading Overlay */
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: #1a1a2e;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            transition: opacity 0.5s ease;
+        }
+        
+        .loading-overlay.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+        
+        .loading-spinner {
+            width: 50px;
+            height: 50px;
+            border: 3px solid rgba(79, 172, 254, 0.2);
+            border-top-color: #4facfe;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        .loading-text {
+            color: white;
+            margin-top: 20px;
+            font-size: 14px;
+            opacity: 0.8;
+        }
+        
+        /* Zoom Container */
+        .zoom-container {
+            transform-origin: center center;
+            transition: transform 0.3s ease;
+        }
+        
+        /* Mobile Styles */
+        @media (max-width: 1280px) {
+            #flipbook {
+                width: 900px;
+                height: 506px;
+            }
+        }
+        
+        @media (max-width: 1024px) {
+            #flipbook {
+                width: 700px;
+                height: 394px;
+            }
+            
+            .thumbnail-toggle {
+                display: none;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header {
+                padding: 0 16px;
+            }
+            
+            .logo-text {
+                font-size: 14px;
+            }
+            
+            .confidential-badge {
+                font-size: 9px;
+                padding: 4px 10px;
+            }
+            
+            #flipbook {
+                width: 100vw;
+                height: calc(100vw * 0.5625);
+                max-height: calc(100vh - 150px);
+            }
+            
+            .controls {
+                height: 60px;
+                gap: 10px;
+                padding: 0 10px;
+            }
+            
+            .nav-btn {
+                width: 40px;
+                height: 40px;
+            }
+            
+            .zoom-controls {
+                display: none;
+            }
+            
+            .page-input {
+                width: 40px;
+                padding: 6px;
+                font-size: 14px;
+            }
+            
+            .fullscreen-btn {
+                display: none;
+            }
+        }
+        
+        /* Prevent context menu and drag */
+        img {
+            -webkit-user-drag: none;
+            user-drag: none;
+            pointer-events: none;
+        }
+        
+        /* Scrollbar styling */
+        .thumbnail-panel::-webkit-scrollbar {
+            width: 6px;
+        }
+        
+        .thumbnail-panel::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.05);
+        }
+        
+        .thumbnail-panel::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 3px;
+        }
+        
+        /* Single page mode for mobile */
+        @media (max-width: 768px) {
+            #flipbook {
+                width: 100%;
+                max-width: 500px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-spinner"></div>
+        <div class="loading-text">Loading NESTR Invest Deck...</div>
+    </div>
+    
+    <!-- Header -->
+    <header class="header">
+        <div class="logo">
+            <div class="logo-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+                    <polyline points="9 22 9 12 15 12 15 22"/>
+                </svg>
+            </div>
+            <span class="logo-text">NESTR</span>
+        </div>
+        <div class="confidential-badge">🔒 Confidential</div>
+    </header>
+    
+    <!-- Thumbnail Toggle Button -->
+    <div class="thumbnail-toggle">
+        <button class="thumb-btn" id="thumbToggle" title="Toggle Thumbnails">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="3" width="7" height="7"/>
+                <rect x="14" y="3" width="7" height="7"/>
+                <rect x="14" y="14" width="7" height="7"/>
+                <rect x="3" y="14" width="7" height="7"/>
+            </svg>
+        </button>
+    </div>
+    
+    <!-- Thumbnail Panel -->
+    <div class="thumbnail-panel" id="thumbnailPanel">
+        <h3>📑 Pages</h3>
+        <div class="thumbnail-grid" id="thumbnailGrid">
+            <!-- Thumbnails will be generated here -->
+        </div>
+    </div>
+    
+    <!-- Fullscreen Button -->
+    <div class="fullscreen-btn">
+        <button class="thumb-btn" id="fullscreenBtn" title="Fullscreen">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="15 3 21 3 21 9"/>
+                <polyline points="9 21 3 21 3 15"/>
+                <line x1="21" y1="3" x2="14" y2="10"/>
+                <line x1="3" y1="21" x2="10" y2="14"/>
+            </svg>
+        </button>
+    </div>
+    
+    <!-- Main Container -->
+    <main class="main-container">
+        <div class="zoom-container" id="zoomContainer">
+            <div class="flipbook-wrapper">
+                <div id="flipbook">
+                    <!-- Pages will be loaded here -->
+                </div>
+            </div>
+        </div>
+    </main>
+    
+    <!-- Controls -->
+    <div class="controls">
+        <button class="nav-btn" id="prevBtn" title="Previous Page">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="15 18 9 12 15 6"/>
+            </svg>
+        </button>
+        
+        <div class="page-indicator">
+            <input type="number" class="page-input" id="pageInput" min="1" value="1">
+            <span class="total-pages">/ <span id="totalPages">12</span></span>
+        </div>
+        
+        <button class="nav-btn" id="nextBtn" title="Next Page">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="9 18 15 12 9 6"/>
+            </svg>
+        </button>
+        
+        <div class="zoom-controls">
+            <button class="zoom-btn" id="zoomOut" title="Zoom Out">−</button>
+            <span class="zoom-level" id="zoomLevel">100%</span>
+            <button class="zoom-btn" id="zoomIn" title="Zoom In">+</button>
+        </div>
+    </div>
+    
+    <script>
+        // Configuration
+        const CONFIG = {
+            totalPages: 12,
+            pageWidth: 600,
+            pageHeight: 675,
+            preloadPages: 3
+        };
+        
+        // State
+        let currentPage = 1;
+        let currentZoom = 1;
+        let isMobile = window.innerWidth <= 768;
+        let isTablet = window.innerWidth <= 1024;
+        
+        // DOM Elements
+        const flipbook = $('#flipbook');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const pageInput = document.getElementById('pageInput');
+        const totalPagesEl = document.getElementById('totalPages');
+        const zoomContainer = document.getElementById('zoomContainer');
+        const zoomLevelEl = document.getElementById('zoomLevel');
+        const thumbnailPanel = document.getElementById('thumbnailPanel');
+        const thumbnailGrid = document.getElementById('thumbnailGrid');
+        const loadingOverlay = document.getElementById('loadingOverlay');
+        
+        // Initialize
+        document.addEventListener('DOMContentLoaded', init);
+        
+        function init() {
+            totalPagesEl.textContent = CONFIG.totalPages;
+            pageInput.max = CONFIG.totalPages;
+            
+            // Generate pages
+            generatePages();
+            
+            // Generate thumbnails
+            generateThumbnails();
+            
+            // Initialize Turn.js after images are loaded
+            preloadImages().then(() => {
+                initFlipbook();
+                setupEventListeners();
+                loadingOverlay.classList.add('hidden');
+            });
+        }
+        
+        function generatePages() {
+            let html = '';
+            for (let i = 1; i <= CONFIG.totalPages; i++) {
+                html += `
+                    <div class="page" data-page="${i}">
+                        <img src="pages/page_${i}.jpg" alt="Page ${i}" loading="${i <= 3 ? 'eager' : 'lazy'}">
+                    </div>
+                `;
+            }
+            flipbook.html(html);
+        }
+        
+        function generateThumbnails() {
+            let html = '';
+            for (let i = 1; i <= CONFIG.totalPages; i++) {
+                html += `
+                    <div class="thumbnail-item ${i === 1 ? 'active' : ''}" data-page="${i}">
+                        <img src="pages/thumbs/thumb_${i}.jpg" alt="Page ${i}">
+                        <span class="page-num">${i}</span>
+                    </div>
+                `;
+            }
+            thumbnailGrid.innerHTML = html;
+        }
+        
+        function preloadImages() {
+            return new Promise((resolve) => {
+                const images = [];
+                let loaded = 0;
+                
+                // Preload first few pages
+                for (let i = 1; i <= Math.min(CONFIG.preloadPages, CONFIG.totalPages); i++) {
+                    const img = new Image();
+                    img.src = `pages/page_${i}.jpg`;
+                    img.onload = () => {
+                        loaded++;
+                        if (loaded >= CONFIG.preloadPages) resolve();
+                    };
+                    img.onerror = () => {
+                        loaded++;
+                        if (loaded >= CONFIG.preloadPages) resolve();
+                    };
+                    images.push(img);
+                }
+                
+                // Timeout fallback
+                setTimeout(resolve, 5000);
+            });
+        }
+        
+        function initFlipbook() {
+            const displayMode = isMobile ? 'single' : 'double';
+            
+            flipbook.turn({
+                width: isMobile ? window.innerWidth - 40 : (isTablet ? 700 : 1200),
+                height: isMobile ? (window.innerWidth - 40) * 0.5625 : (isTablet ? 394 : 675),
+                autoCenter: true,
+                display: displayMode,
+                acceleration: true,
+                gradients: true,
+                elevation: 50,
+                when: {
+                    turning: function(event, page, view) {
+                        // Preload adjacent pages
+                        preloadAdjacentPages(page);
+                    },
+                    turned: function(event, page, view) {
+                        currentPage = page;
+                        updateUI();
+                    }
+                }
+            });
+            
+            updateUI();
+        }
+        
+        function preloadAdjacentPages(currentPage) {
+            const pagesToLoad = [currentPage - 1, currentPage, currentPage + 1, currentPage + 2];
+            pagesToLoad.forEach(p => {
+                if (p >= 1 && p <= CONFIG.totalPages) {
+                    const img = new Image();
+                    img.src = `pages/page_${p}.jpg`;
+                }
+            });
+        }
+        
+        function setupEventListeners() {
+            // Navigation buttons
+            prevBtn.addEventListener('click', () => flipbook.turn('previous'));
+            nextBtn.addEventListener('click', () => flipbook.turn('next'));
+            
+            // Page input
+            pageInput.addEventListener('change', (e) => {
+                const page = parseInt(e.target.value);
+                if (page >= 1 && page <= CONFIG.totalPages) {
+                    flipbook.turn('page', page);
+                }
+            });
+            
+            pageInput.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') {
+                    const page = parseInt(e.target.value);
+                    if (page >= 1 && page <= CONFIG.totalPages) {
+                        flipbook.turn('page', page);
+                    }
+                }
+            });
+            
+            // Keyboard navigation
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'ArrowLeft') flipbook.turn('previous');
+                if (e.key === 'ArrowRight') flipbook.turn('next');
+                if (e.key === 'Home') flipbook.turn('page', 1);
+                if (e.key === 'End') flipbook.turn('page', CONFIG.totalPages);
+            });
+            
+            // Zoom controls
+            document.getElementById('zoomIn').addEventListener('click', () => setZoom(currentZoom + 0.25));
+            document.getElementById('zoomOut').addEventListener('click', () => setZoom(currentZoom - 0.25));
+            
+            // Thumbnail toggle
+            document.getElementById('thumbToggle').addEventListener('click', () => {
+                thumbnailPanel.classList.toggle('open');
+            });
+            
+            // Thumbnail click
+            thumbnailGrid.addEventListener('click', (e) => {
+                const item = e.target.closest('.thumbnail-item');
+                if (item) {
+                    const page = parseInt(item.dataset.page);
+                    flipbook.turn('page', page);
+                }
+            });
+            
+            // Fullscreen
+            document.getElementById('fullscreenBtn').addEventListener('click', toggleFullscreen);
+            
+            // Window resize
+            let resizeTimeout;
+            window.addEventListener('resize', () => {
+                clearTimeout(resizeTimeout);
+                resizeTimeout = setTimeout(handleResize, 200);
+            });
+            
+            // Prevent right-click
+            document.addEventListener('contextmenu', (e) => {
+                if (e.target.tagName === 'IMG') {
+                    e.preventDefault();
+                }
+            });
+            
+            // Touch swipe for mobile
+            let touchStartX = 0;
+            let touchEndX = 0;
+            
+            document.addEventListener('touchstart', (e) => {
+                touchStartX = e.changedTouches[0].screenX;
+            });
+            
+            document.addEventListener('touchend', (e) => {
+                touchEndX = e.changedTouches[0].screenX;
+                handleSwipe();
+            });
+            
+            function handleSwipe() {
+                const diff = touchStartX - touchEndX;
+                if (Math.abs(diff) > 50) {
+                    if (diff > 0) {
+                        flipbook.turn('next');
+                    } else {
+                        flipbook.turn('previous');
+                    }
+                }
+            }
+        }
+        
+        function updateUI() {
+            // Update page input
+            pageInput.value = currentPage;
+            
+            // Update button states
+            prevBtn.disabled = currentPage <= 1;
+            nextBtn.disabled = currentPage >= CONFIG.totalPages;
+            
+            // Update thumbnail active state
+            document.querySelectorAll('.thumbnail-item').forEach(item => {
+                const page = parseInt(item.dataset.page);
+                item.classList.toggle('active', page === currentPage);
+            });
+        }
+        
+        function setZoom(level) {
+            currentZoom = Math.max(0.5, Math.min(2, level));
+            zoomContainer.style.transform = `scale(${currentZoom})`;
+            zoomLevelEl.textContent = `${Math.round(currentZoom * 100)}%`;
+        }
+        
+        function handleResize() {
+            const newIsMobile = window.innerWidth <= 768;
+            const newIsTablet = window.innerWidth <= 1024;
+            
+            if (newIsMobile !== isMobile || newIsTablet !== isTablet) {
+                isMobile = newIsMobile;
+                isTablet = newIsTablet;
+                
+                // Reinitialize flipbook with new dimensions
+                flipbook.turn('destroy');
+                initFlipbook();
+            }
+        }
+        
+        function toggleFullscreen() {
+            if (!document.fullscreenElement) {
+                document.documentElement.requestFullscreen();
+            } else {
+                document.exitFullscreen();
+            }
+        }
+        
+        // Analytics events (placeholder - integrate with GA4 or other)
+        function trackEvent(eventName, params = {}) {
+            console.log('Analytics:', eventName, params);
+            // gtag('event', eventName, params);
+        }
+        
+        // Track page views
+        flipbook.bind('turned', function(event, page) {
+            trackEvent('page_turn', { page_number: page });
+        });
+        
+        // Track view open
+        trackEvent('view_open', { document: 'NESTR_IR_Deck' });
+    </script>
+</body>
+</html>
