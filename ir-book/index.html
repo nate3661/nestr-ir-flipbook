@@ -32,7 +32,6 @@
             user-select: none;
         }
         
-        /* Header */
         .header {
             position: fixed;
             top: 0;
@@ -90,7 +89,6 @@
             text-transform: uppercase;
         }
         
-        /* Main Container */
         .main-container {
             padding-top: 70px;
             padding-bottom: 80px;
@@ -101,7 +99,6 @@
             justify-content: center;
         }
         
-        /* Flipbook Container */
         .flipbook-wrapper {
             position: relative;
             margin: 10px auto;
@@ -129,7 +126,6 @@
             background: #1a1a2e;
         }
         
-        /* Navigation Controls */
         .controls {
             position: fixed;
             bottom: 0;
@@ -240,7 +236,6 @@
             line-height: 40px;
         }
         
-        /* Thumbnail Panel */
         .thumbnail-toggle {
             position: fixed;
             left: 20px;
@@ -332,7 +327,6 @@
             font-size: 11px;
         }
         
-        /* Fullscreen Button */
         .fullscreen-btn {
             position: fixed;
             right: 20px;
@@ -340,7 +334,6 @@
             z-index: 999;
         }
         
-        /* Loading Overlay */
         .loading-overlay {
             position: fixed;
             top: 0;
@@ -381,115 +374,40 @@
             opacity: 0.8;
         }
         
-        /* Zoom Container */
         .zoom-container {
             transform-origin: center center;
             transition: transform 0.3s ease;
         }
         
-        /* Mobile Styles */
-        @media (max-width: 1280px) {
-            #flipbook {
-                width: 900px;
-                height: 506px;
-            }
-        }
-        
-        @media (max-width: 1024px) {
-            #flipbook {
-                width: 700px;
-                height: 394px;
-            }
-            
-            .thumbnail-toggle {
-                display: none;
-            }
-        }
-        
         @media (max-width: 768px) {
-            .header {
-                padding: 0 16px;
-            }
-            
-            .logo-text {
-                font-size: 14px;
-            }
-            
-            .confidential-badge {
-                font-size: 9px;
-                padding: 4px 10px;
-            }
-            
-            #flipbook {
-                width: 100vw;
-                height: calc(100vw * 0.5625);
-                max-height: calc(100vh - 150px);
-            }
-            
-            .controls {
-                height: 60px;
-                gap: 10px;
-                padding: 0 10px;
-            }
-            
-            .nav-btn {
-                width: 40px;
-                height: 40px;
-            }
-            
-            .zoom-controls {
-                display: none;
-            }
-            
-            .page-input {
-                width: 40px;
-                padding: 6px;
-                font-size: 14px;
-            }
-            
-            .fullscreen-btn {
-                display: none;
-            }
+            .header { padding: 0 16px; }
+            .logo-text { font-size: 14px; }
+            .confidential-badge { font-size: 9px; padding: 4px 10px; }
+            .controls { height: 60px; gap: 10px; padding: 0 10px; }
+            .nav-btn { width: 40px; height: 40px; }
+            .zoom-controls { display: none; }
+            .page-input { width: 40px; padding: 6px; font-size: 14px; }
+            .fullscreen-btn { display: none; }
+            .thumbnail-toggle { display: none; }
         }
         
-        /* Prevent context menu and drag */
         img {
             -webkit-user-drag: none;
             user-drag: none;
             pointer-events: none;
         }
         
-        /* Scrollbar styling */
-        .thumbnail-panel::-webkit-scrollbar {
-            width: 6px;
-        }
-        
-        .thumbnail-panel::-webkit-scrollbar-track {
-            background: rgba(255, 255, 255, 0.05);
-        }
-        
-        .thumbnail-panel::-webkit-scrollbar-thumb {
-            background: rgba(255, 255, 255, 0.2);
-            border-radius: 3px;
-        }
-        
-        /* Single page mode for mobile */
-        @media (max-width: 768px) {
-            #flipbook {
-                width: 100%;
-                max-width: 500px;
-            }
-        }
+        .thumbnail-panel::-webkit-scrollbar { width: 6px; }
+        .thumbnail-panel::-webkit-scrollbar-track { background: rgba(255, 255, 255, 0.05); }
+        .thumbnail-panel::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.2); border-radius: 3px; }
     </style>
 </head>
 <body>
-    <!-- Loading Overlay -->
     <div class="loading-overlay" id="loadingOverlay">
         <div class="loading-spinner"></div>
         <div class="loading-text">Loading NESTR Invest Deck...</div>
     </div>
     
-    <!-- Header -->
     <header class="header">
         <div class="logo">
             <div class="logo-icon">
@@ -503,68 +421,48 @@
         <div class="confidential-badge">🔒 Confidential</div>
     </header>
     
-    <!-- Thumbnail Toggle Button -->
     <div class="thumbnail-toggle">
         <button class="thumb-btn" id="thumbToggle" title="Toggle Thumbnails">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <rect x="3" y="3" width="7" height="7"/>
-                <rect x="14" y="3" width="7" height="7"/>
-                <rect x="14" y="14" width="7" height="7"/>
-                <rect x="3" y="14" width="7" height="7"/>
+                <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/>
+                <rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/>
             </svg>
         </button>
     </div>
     
-    <!-- Thumbnail Panel -->
     <div class="thumbnail-panel" id="thumbnailPanel">
         <h3>📑 Pages</h3>
-        <div class="thumbnail-grid" id="thumbnailGrid">
-            <!-- Thumbnails will be generated here -->
-        </div>
+        <div class="thumbnail-grid" id="thumbnailGrid"></div>
     </div>
     
-    <!-- Fullscreen Button -->
     <div class="fullscreen-btn">
         <button class="thumb-btn" id="fullscreenBtn" title="Fullscreen">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <polyline points="15 3 21 3 21 9"/>
-                <polyline points="9 21 3 21 3 15"/>
-                <line x1="21" y1="3" x2="14" y2="10"/>
-                <line x1="3" y1="21" x2="10" y2="14"/>
+                <polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/>
+                <line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/>
             </svg>
         </button>
     </div>
     
-    <!-- Main Container -->
     <main class="main-container">
         <div class="zoom-container" id="zoomContainer">
             <div class="flipbook-wrapper">
-                <div id="flipbook">
-                    <!-- Pages will be loaded here -->
-                </div>
+                <div id="flipbook"></div>
             </div>
         </div>
     </main>
     
-    <!-- Controls -->
     <div class="controls">
         <button class="nav-btn" id="prevBtn" title="Previous Page">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <polyline points="15 18 9 12 15 6"/>
-            </svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
         </button>
-        
         <div class="page-indicator">
             <input type="number" class="page-input" id="pageInput" min="1" value="1">
             <span class="total-pages">/ <span id="totalPages">12</span></span>
         </div>
-        
         <button class="nav-btn" id="nextBtn" title="Next Page">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <polyline points="9 18 15 12 9 6"/>
-            </svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
         </button>
-        
         <div class="zoom-controls">
             <button class="zoom-btn" id="zoomOut" title="Zoom Out">−</button>
             <span class="zoom-level" id="zoomLevel">100%</span>
@@ -573,21 +471,10 @@
     </div>
     
     <script>
-        // Configuration
-        const CONFIG = {
-            totalPages: 12,
-            pageWidth: 600,
-            pageHeight: 675,
-            preloadPages: 3
-        };
-        
-        // State
-        let currentPage = 1;
-        let currentZoom = 1;
+        const CONFIG = { totalPages: 12, preloadPages: 3 };
+        let currentPage = 1, currentZoom = 1;
         let isMobile = window.innerWidth <= 768;
-        let isTablet = window.innerWidth <= 1024;
         
-        // DOM Elements
         const flipbook = $('#flipbook');
         const prevBtn = document.getElementById('prevBtn');
         const nextBtn = document.getElementById('nextBtn');
@@ -599,20 +486,13 @@
         const thumbnailGrid = document.getElementById('thumbnailGrid');
         const loadingOverlay = document.getElementById('loadingOverlay');
         
-        // Initialize
         document.addEventListener('DOMContentLoaded', init);
         
         function init() {
             totalPagesEl.textContent = CONFIG.totalPages;
             pageInput.max = CONFIG.totalPages;
-            
-            // Generate pages
             generatePages();
-            
-            // Generate thumbnails
             generateThumbnails();
-            
-            // Initialize Turn.js after images are loaded
             preloadImages().then(() => {
                 initFlipbook();
                 setupEventListeners();
@@ -623,11 +503,7 @@
         function generatePages() {
             let html = '';
             for (let i = 1; i <= CONFIG.totalPages; i++) {
-                html += `
-                    <div class="page" data-page="${i}">
-                        <img src="pages/page_${i}.jpg" alt="Page ${i}" loading="${i <= 3 ? 'eager' : 'lazy'}">
-                    </div>
-                `;
+                html += '<div class="page" data-page="' + i + '"><img src="pages/page_' + i + '.jpg" alt="Page ' + i + '" loading="' + (i <= 3 ? 'eager' : 'lazy') + '"></div>';
             }
             flipbook.html(html);
         }
@@ -635,55 +511,32 @@
         function generateThumbnails() {
             let html = '';
             for (let i = 1; i <= CONFIG.totalPages; i++) {
-                html += `
-                    <div class="thumbnail-item ${i === 1 ? 'active' : ''}" data-page="${i}">
-                        <img src="pages/thumbs/thumb_${i}.jpg" alt="Page ${i}">
-                        <span class="page-num">${i}</span>
-                    </div>
-                `;
+                html += '<div class="thumbnail-item' + (i === 1 ? ' active' : '') + '" data-page="' + i + '"><img src="pages/thumbs/thumb_' + i + '.jpg" alt="Page ' + i + '"><span class="page-num">' + i + '</span></div>';
             }
             thumbnailGrid.innerHTML = html;
         }
         
         function preloadImages() {
             return new Promise((resolve) => {
-                const images = [];
                 let loaded = 0;
-                
-                // Preload first few pages
                 for (let i = 1; i <= Math.min(CONFIG.preloadPages, CONFIG.totalPages); i++) {
                     const img = new Image();
-                    img.src = `pages/page_${i}.jpg`;
-                    img.onload = () => {
-                        loaded++;
-                        if (loaded >= CONFIG.preloadPages) resolve();
-                    };
-                    img.onerror = () => {
-                        loaded++;
-                        if (loaded >= CONFIG.preloadPages) resolve();
-                    };
-                    images.push(img);
+                    img.src = 'pages/page_' + i + '.jpg';
+                    img.onload = img.onerror = () => { loaded++; if (loaded >= CONFIG.preloadPages) resolve(); };
                 }
-                
-                // Timeout fallback
                 setTimeout(resolve, 5000);
             });
         }
         
         function initFlipbook() {
-            const displayMode = isMobile ? 'single' : 'double';
-            
-            // 화면 크기에 맞게 최적화된 책 크기 계산
-            const availableHeight = window.innerHeight - 160; // header(60) + controls(70) + margin(30)
-            const availableWidth = window.innerWidth - 60; // 양쪽 마진
-            
-            // 페이지 비율 16:9
+            const availableHeight = window.innerHeight - 160;
+            const availableWidth = window.innerWidth - 60;
             const pageRatio = 16 / 9;
             
-            let bookWidth, bookHeight;
+            let bookWidth, bookHeight, displayMode;
             
             if (isMobile) {
-                // 모바일: 1페이지 보기
+                displayMode = 'single';
                 bookWidth = availableWidth;
                 bookHeight = bookWidth / pageRatio;
                 if (bookHeight > availableHeight) {
@@ -691,13 +544,19 @@
                     bookWidth = bookHeight * pageRatio;
                 }
             } else {
-                // 데스크톱/태블릿: 2페이지 보기 - 높이 기준으로 최대한 크게
-                bookHeight = availableHeight;
-                bookWidth = bookHeight * pageRatio * 2; // 양쪽 페이지
-                
-                if (bookWidth > availableWidth) {
-                    bookWidth = availableWidth;
-                    bookHeight = bookWidth / (pageRatio * 2);
+                const doublePageWidth = availableHeight * pageRatio * 2;
+                if (doublePageWidth <= availableWidth) {
+                    displayMode = 'double';
+                    bookHeight = availableHeight;
+                    bookWidth = doublePageWidth;
+                } else {
+                    displayMode = 'single';
+                    bookHeight = availableHeight;
+                    bookWidth = bookHeight * pageRatio;
+                    if (bookWidth > availableWidth) {
+                        bookWidth = availableWidth;
+                        bookHeight = bookWidth / pageRatio;
+                    }
                 }
             }
             
@@ -710,156 +569,77 @@
                 gradients: true,
                 elevation: 50,
                 when: {
-                    turning: function(event, page, view) {
-                        // Preload adjacent pages
-                        preloadAdjacentPages(page);
-                    },
-                    turned: function(event, page, view) {
-                        currentPage = page;
-                        updateUI();
-                    }
+                    turning: function(event, page) { preloadAdjacentPages(page); },
+                    turned: function(event, page) { currentPage = page; updateUI(); }
                 }
             });
-            
             updateUI();
         }
         
-        function preloadAdjacentPages(currentPage) {
-            const pagesToLoad = [currentPage - 1, currentPage, currentPage + 1, currentPage + 2];
-            pagesToLoad.forEach(p => {
+        function preloadAdjacentPages(cp) {
+            [cp - 1, cp, cp + 1, cp + 2].forEach(p => {
                 if (p >= 1 && p <= CONFIG.totalPages) {
                     const img = new Image();
-                    img.src = `pages/page_${p}.jpg`;
+                    img.src = 'pages/page_' + p + '.jpg';
                 }
             });
         }
         
         function setupEventListeners() {
-            // Navigation buttons
             prevBtn.addEventListener('click', () => flipbook.turn('previous'));
             nextBtn.addEventListener('click', () => flipbook.turn('next'));
-            
-            // Page input
             pageInput.addEventListener('change', (e) => {
                 const page = parseInt(e.target.value);
-                if (page >= 1 && page <= CONFIG.totalPages) {
-                    flipbook.turn('page', page);
-                }
+                if (page >= 1 && page <= CONFIG.totalPages) flipbook.turn('page', page);
             });
-            
-            pageInput.addEventListener('keypress', (e) => {
-                if (e.key === 'Enter') {
-                    const page = parseInt(e.target.value);
-                    if (page >= 1 && page <= CONFIG.totalPages) {
-                        flipbook.turn('page', page);
-                    }
-                }
-            });
-            
-            // Keyboard navigation
             document.addEventListener('keydown', (e) => {
                 if (e.key === 'ArrowLeft') flipbook.turn('previous');
                 if (e.key === 'ArrowRight') flipbook.turn('next');
-                if (e.key === 'Home') flipbook.turn('page', 1);
-                if (e.key === 'End') flipbook.turn('page', CONFIG.totalPages);
             });
-            
-            // Zoom controls
             document.getElementById('zoomIn').addEventListener('click', () => setZoom(currentZoom + 0.25));
             document.getElementById('zoomOut').addEventListener('click', () => setZoom(currentZoom - 0.25));
-            
-            // Thumbnail toggle
-            document.getElementById('thumbToggle').addEventListener('click', () => {
-                thumbnailPanel.classList.toggle('open');
-            });
-            
-            // Thumbnail click
+            document.getElementById('thumbToggle').addEventListener('click', () => thumbnailPanel.classList.toggle('open'));
             thumbnailGrid.addEventListener('click', (e) => {
                 const item = e.target.closest('.thumbnail-item');
-                if (item) {
-                    const page = parseInt(item.dataset.page);
-                    flipbook.turn('page', page);
-                }
+                if (item) flipbook.turn('page', parseInt(item.dataset.page));
             });
-            
-            // Fullscreen
             document.getElementById('fullscreenBtn').addEventListener('click', toggleFullscreen);
-            
-            // Window resize
             let resizeTimeout;
-            window.addEventListener('resize', () => {
-                clearTimeout(resizeTimeout);
-                resizeTimeout = setTimeout(handleResize, 200);
-            });
-            
-            // Prevent right-click
-            document.addEventListener('contextmenu', (e) => {
-                if (e.target.tagName === 'IMG') {
-                    e.preventDefault();
-                }
-            });
-            
-            // Touch swipe for mobile
+            window.addEventListener('resize', () => { clearTimeout(resizeTimeout); resizeTimeout = setTimeout(handleResize, 200); });
+            document.addEventListener('contextmenu', (e) => { if (e.target.tagName === 'IMG') e.preventDefault(); });
             let touchStartX = 0;
-            let touchEndX = 0;
-            
-            document.addEventListener('touchstart', (e) => {
-                touchStartX = e.changedTouches[0].screenX;
-            });
-            
+            document.addEventListener('touchstart', (e) => { touchStartX = e.changedTouches[0].screenX; });
             document.addEventListener('touchend', (e) => {
-                touchEndX = e.changedTouches[0].screenX;
-                handleSwipe();
+                const diff = touchStartX - e.changedTouches[0].screenX;
+                if (Math.abs(diff) > 50) flipbook.turn(diff > 0 ? 'next' : 'previous');
             });
-            
-            function handleSwipe() {
-                const diff = touchStartX - touchEndX;
-                if (Math.abs(diff) > 50) {
-                    if (diff > 0) {
-                        flipbook.turn('next');
-                    } else {
-                        flipbook.turn('previous');
-                    }
-                }
-            }
         }
         
         function updateUI() {
-            // Update page input
             pageInput.value = currentPage;
-            
-            // Update button states
             prevBtn.disabled = currentPage <= 1;
             nextBtn.disabled = currentPage >= CONFIG.totalPages;
-            
-            // Update thumbnail active state
             document.querySelectorAll('.thumbnail-item').forEach(item => {
-                const page = parseInt(item.dataset.page);
-                item.classList.toggle('active', page === currentPage);
+                item.classList.toggle('active', parseInt(item.dataset.page) === currentPage);
             });
         }
         
         function setZoom(level) {
             currentZoom = Math.max(0.5, Math.min(2, level));
-            zoomContainer.style.transform = `scale(${currentZoom})`;
-            zoomLevelEl.textContent = `${Math.round(currentZoom * 100)}%`;
+            zoomContainer.style.transform = 'scale(' + currentZoom + ')';
+            zoomLevelEl.textContent = Math.round(currentZoom * 100) + '%';
         }
         
         function handleResize() {
-            const newIsMobile = window.innerWidth <= 768;
-            const newIsTablet = window.innerWidth <= 1024;
-            
-            isMobile = newIsMobile;
-            isTablet = newIsTablet;
-            
-            // 화면 크기에 맞게 최적화된 책 크기 재계산
+            isMobile = window.innerWidth <= 768;
             const availableHeight = window.innerHeight - 160;
             const availableWidth = window.innerWidth - 60;
             const pageRatio = 16 / 9;
             
-            let bookWidth, bookHeight;
+            let bookWidth, bookHeight, displayMode;
             
             if (isMobile) {
+                displayMode = 'single';
                 bookWidth = availableWidth;
                 bookHeight = bookWidth / pageRatio;
                 if (bookHeight > availableHeight) {
@@ -867,39 +647,29 @@
                     bookWidth = bookHeight * pageRatio;
                 }
             } else {
-                bookHeight = availableHeight;
-                bookWidth = bookHeight * pageRatio * 2;
-                if (bookWidth > availableWidth) {
-                    bookWidth = availableWidth;
-                    bookHeight = bookWidth / (pageRatio * 2);
+                const doublePageWidth = availableHeight * pageRatio * 2;
+                if (doublePageWidth <= availableWidth) {
+                    displayMode = 'double';
+                    bookHeight = availableHeight;
+                    bookWidth = doublePageWidth;
+                } else {
+                    displayMode = 'single';
+                    bookHeight = availableHeight;
+                    bookWidth = bookHeight * pageRatio;
+                    if (bookWidth > availableWidth) {
+                        bookWidth = availableWidth;
+                        bookHeight = bookWidth / pageRatio;
+                    }
                 }
             }
-            
-            // Resize flipbook
             flipbook.turn('size', Math.floor(bookWidth), Math.floor(bookHeight));
+            flipbook.turn('display', displayMode);
         }
         
         function toggleFullscreen() {
-            if (!document.fullscreenElement) {
-                document.documentElement.requestFullscreen();
-            } else {
-                document.exitFullscreen();
-            }
+            if (!document.fullscreenElement) document.documentElement.requestFullscreen();
+            else document.exitFullscreen();
         }
-        
-        // Analytics events (placeholder - integrate with GA4 or other)
-        function trackEvent(eventName, params = {}) {
-            console.log('Analytics:', eventName, params);
-            // gtag('event', eventName, params);
-        }
-        
-        // Track page views
-        flipbook.bind('turned', function(event, page) {
-            trackEvent('page_turn', { page_number: page });
-        });
-        
-        // Track view open
-        trackEvent('view_open', { document: 'NESTR_IR_Deck' });
     </script>
 </body>
 </html>
